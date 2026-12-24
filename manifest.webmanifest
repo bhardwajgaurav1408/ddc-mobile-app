@@ -1,0 +1,22 @@
+{
+  "name": "Divine Devotional Chants",
+  "short_name": "Devotional Chants",
+  "description": "Daily mantra, 108 jaap counter, Panchang, mantra meanings and kirtan videos.",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff8ec",
+  "theme_color": "#5a1a1a",
+  "lang": "hi",
+  "categories": ["lifestyle", "music", "education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Jaap Counter", "url": "/#jaap", "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96" }] },
+    { "name": "Today's Mantra", "url": "/#today", "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96" }] }
+  ]
+}
