@@ -54,4 +54,9 @@ if (!res.ok) {
   console.error(`OneSignal error ${res.status}: ${body}`);
   process.exit(1);
 }
+const result = JSON.parse(body);
+if (!result.id || (result.errors && result.errors.length)) {
+  console.error(`Not delivered for Gita ${v.ref}: ${body}`);
+  process.exit(1);
+}
 console.log(`Sent Gita ${v.ref}: ${body}`);
