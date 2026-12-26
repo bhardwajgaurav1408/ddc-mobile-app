@@ -2,10 +2,10 @@
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 
 // Service worker: app shell works offline; videos list is network-first with saved fallback.
-var CACHE = "ddc-app-v5";
+var CACHE = "ddc-app-v6";
 var SHELL = [
-  "./", "index.html", "manifest.webmanifest", "css/app.css?v=5", "fonts/cinzel-latin.woff2",
-  "js/i18n.js?v=5", "js/panchang.js?v=5", "js/vrats-data.js?v=5", "js/vrat.js?v=5", "js/mantras-data.js?v=5", "js/app.js?v=5", "js/config.js?v=5", "js/gita.js?v=5", "js/notify.js?v=5",
+  "./", "index.html", "manifest.webmanifest", "css/app.css?v=6", "fonts/cinzel-latin.woff2",
+  "js/i18n.js?v=6", "js/panchang.js?v=6", "js/vrats-data.js?v=6", "js/vrat.js?v=6", "js/mantras-data.js?v=6", "js/app.js?v=6", "js/config.js?v=6", "js/gita.js?v=6", "js/notify.js?v=6", "js/myth.js?v=6",
   "icons/icon-96.png", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"
 ];
 var IMG = "ddc-thumbs-v1";

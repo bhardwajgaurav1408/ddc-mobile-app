@@ -157,3 +157,13 @@ a { color: var(--saffron-deep); }
 .toast { position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + var(--safe-b) + 14px); transform: translate(-50%, 20px); background: var(--maroon); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: .9rem; opacity: 0; pointer-events: none; transition: .25s; z-index: 60; max-width: 90vw; text-align: center; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Myth or truth card (Today tab) */
+.myth-card { border: 2px dashed var(--maroon); }
+.myth-kind { margin: 0 0 6px; font-size: .78rem; text-transform: uppercase; letter-spacing: .6px; font-weight: 700; color: var(--maroon); }
+:root[data-theme="night"] .myth-kind { color: var(--gold); }
+.myth-claim { margin: 0 0 6px; font-weight: 700; line-height: 1.5; }
+.myth-truth { margin: 0 0 6px; line-height: 1.6; }
+.myth-src { margin: 0 0 8px; font-size: .82rem; opacity: .75; }
+.myth-all { font-size: .9rem; font-weight: 700; color: var(--maroon); }
+:root[data-theme="night"] .myth-all { color: var(--gold); }
