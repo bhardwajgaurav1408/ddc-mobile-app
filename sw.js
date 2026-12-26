@@ -1,8 +1,11 @@
+// OneSignal first: it handles morning verse notifications. Our caching below stays as it was.
+importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
+
 // Service worker: app shell works offline; videos list is network-first with saved fallback.
-var CACHE = "ddc-app-v1";
+var CACHE = "ddc-app-v2";
 var SHELL = [
-  "./", "index.html", "manifest.webmanifest", "css/app.css?v=1", "fonts/cinzel-latin.woff2",
-  "js/i18n.js?v=1", "js/panchang.js?v=1", "js/vrats-data.js?v=1", "js/vrat.js?v=1", "js/mantras-data.js?v=1", "js/app.js?v=1",
+  "./", "index.html", "manifest.webmanifest", "css/app.css?v=2", "fonts/cinzel-latin.woff2",
+  "js/i18n.js?v=2", "js/panchang.js?v=2", "js/vrats-data.js?v=2", "js/vrat.js?v=2", "js/mantras-data.js?v=2", "js/app.js?v=2", "js/config.js?v=2", "js/gita.js?v=2", "js/notify.js?v=2",
   "icons/icon-96.png", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"
 ];
 var IMG = "ddc-thumbs-v1";

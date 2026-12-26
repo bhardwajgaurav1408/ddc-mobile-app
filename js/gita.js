@@ -1,0 +1,137 @@
+// Verse of the day from the Bhagavad Gita (encouraging verses only). Changes daily; English and Hindi meanings.
+(function () {
+  var V = [
+    { ref: "2.47",
+      sa: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥",
+      en: "You have the right to act, but not to the fruits of your action. Do not work only for rewards, and do not slip into doing nothing.",
+      hi: "कर्म करना तुम्हारा अधिकार है, उसके फल पर नहीं। न फल के लिए कर्म करो, और न कर्म न करने में आसक्त हो जाओ।" },
+    { ref: "2.3",
+      sa: "क्लैब्यं मा स्म गमः पार्थ नैतत्त्वय्युपपद्यते ।\nक्षुद्रं हृदयदौर्बल्यं त्यक्त्वोत्तिष्ठ परन्तप ॥",
+      en: "Do not give in to weakness; it does not suit you. Shake off this small faintheartedness and rise up.",
+      hi: "कमज़ोरी के आगे मत झुको, यह तुम्हें शोभा नहीं देती। हृदय की इस छोटी-सी दुर्बलता को छोड़कर उठ खड़े हो।" },
+    { ref: "2.14",
+      sa: "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः ।\nआगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥",
+      en: "Heat and cold, joy and pain come and go; none of them last. Learn to bear them calmly.",
+      hi: "सर्दी-गर्मी और सुख-दुख आते-जाते रहते हैं, ये स्थायी नहीं हैं। इन्हें धैर्य से सहना सीखो।" },
+    { ref: "6.5",
+      sa: "उद्धरेदात्मनात्मानं नात्मानमवसादयेत् ।\nआत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः ॥",
+      en: "Lift yourself by your own effort and never pull yourself down. You can be your own best friend, or your own worst enemy.",
+      hi: "अपने प्रयास से स्वयं को ऊपर उठाओ, स्वयं को गिरने मत दो। तुम स्वयं ही अपने मित्र हो और स्वयं ही अपने शत्रु।" },
+    { ref: "6.35",
+      sa: "असंशयं महाबाहो मनो दुर्निग्रहं चलम् ।\nअभ्यासेन तु कौन्तेय वैराग्येण च गृह्यते ॥",
+      en: "The mind is restless and hard to hold, but it can be steadied with regular practice and letting go.",
+      hi: "मन चंचल है और कठिनाई से वश में आता है, पर निरंतर अभ्यास और वैराग्य से उसे साधा जा सकता है।" },
+    { ref: "2.40",
+      sa: "नेहाभिक्रमनाशोऽस्ति प्रत्यवायो न विद्यते ।\nस्वल्पमप्यस्य धर्मस्य त्रायते महतो भयात् ॥",
+      en: "No effort on this path is ever wasted, and nothing is lost. Even a little of this practice protects you from great fear.",
+      hi: "इस मार्ग में किया गया प्रयास कभी व्यर्थ नहीं जाता, कोई हानि नहीं होती। थोड़ा-सा अभ्यास भी बड़े भय से बचा लेता है।" },
+    { ref: "3.19",
+      sa: "तस्मादसक्तः सततं कार्यं कर्म समाचर ।\nअसक्तो ह्याचरन्कर्म परमाप्नोति पूरुषः ॥",
+      en: "Keep doing your duty without attachment; a person who acts without clinging reaches the highest.",
+      hi: "आसक्ति छोड़कर सदा अपना कर्तव्य करते रहो; अनासक्त होकर कर्म करने वाला परम लक्ष्य को पा लेता है।" },
+    { ref: "2.38",
+      sa: "सुखदुःखे समे कृत्वा लाभालाभौ जयाजयौ ।\nततो युद्धाय युज्यस्व नैवं पापमवाप्स्यसि ॥",
+      en: "Treat pleasure and pain, gain and loss, victory and defeat alike, and then do what must be done.",
+      hi: "सुख-दुख, लाभ-हानि और जय-पराजय को समान मानकर अपना कर्तव्य निभाओ।" },
+    { ref: "2.48",
+      sa: "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय ।\nसिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते ॥",
+      en: "Stay steady and do your work without clinging; be even-minded in success and failure. This balance is called yoga.",
+      hi: "स्थिर रहकर, आसक्ति छोड़कर कर्म करो; सफलता और असफलता में समान रहो। इसी समभाव को योग कहते हैं।" },
+    { ref: "2.50",
+      sa: "बुद्धियुक्तो जहातीह उभे सुकृतदुष्कृते ।\nतस्माद्योगाय युज्यस्व योगः कर्मसु कौशलम् ॥",
+      en: "One with a steady mind lets go of both good and bad results here. So commit to this discipline; skill in action is yoga.",
+      hi: "समबुद्धि वाला व्यक्ति यहीं अच्छे-बुरे फलों के बंधन से मुक्त हो जाता है। इसलिए योग में लगो; कर्म में कुशलता ही योग है।" },
+    { ref: "2.56",
+      sa: "दुःखेष्वनुद्विग्नमनाः सुखेषु विगतस्पृहः ।\nवीतरागभयक्रोधः स्थितधीर्मुनिरुच्यते ॥",
+      en: "One who is not shaken by sorrow, does not crave pleasure, and is free of attachment, fear and anger has a steady mind.",
+      hi: "जो दुख में विचलित नहीं होता, सुख की लालसा नहीं रखता और राग, भय व क्रोध से मुक्त है, वही स्थिरबुद्धि कहलाता है।" },
+    { ref: "3.21",
+      sa: "यद्यदाचरति श्रेष्ठस्तत्तदेवेतरो जनः ।\nस यत्प्रमाणं कुरुते लोकस्तदनुवर्तते ॥",
+      en: "Whatever a respected person does, others follow. The example you set becomes the standard people follow.",
+      hi: "श्रेष्ठ व्यक्ति जैसा आचरण करता है, अन्य लोग वैसा ही करते हैं। आप जो उदाहरण रखते हैं, लोग उसी का अनुसरण करते हैं।" },
+    { ref: "3.35",
+      sa: "श्रेयान्स्वधर्मो विगुणः परधर्मात्स्वनुष्ठितात् ।\nस्वधर्मे निधनं श्रेयः परधर्मो भयावहः ॥",
+      en: "Following your own path, even imperfectly, is better than following another's perfectly. Your own way is where your strength is.",
+      hi: "दूसरे के मार्ग पर पूर्णता से चलने से अपने मार्ग पर अधूरा चलना भी बेहतर है। अपने मार्ग में ही अपना बल है।" },
+    { ref: "4.39",
+      sa: "श्रद्धावाँल्लभते ज्ञानं तत्परः संयतेन्द्रियः ।\nज्ञानं लब्ध्वा परां शान्तिमचिरेणाधिगच्छति ॥",
+      en: "One who has faith, is devoted and disciplined, gains knowledge, and with it soon finds deep peace.",
+      hi: "श्रद्धावान, तत्पर और संयमी व्यक्ति ज्ञान पाता है, और ज्ञान पाकर शीघ्र ही परम शांति प्राप्त करता है।" },
+    { ref: "6.17",
+      sa: "युक्ताहारविहारस्य युक्तचेष्टस्य कर्मसु ।\nयुक्तस्वप्नावबोधस्य योगो भवति दुःखहा ॥",
+      en: "For one who is balanced in food, rest, work and sleep, yoga takes away sorrow.",
+      hi: "जो खान-पान, विहार, कर्म तथा सोने-जागने में संतुलित है, उसके लिए योग दुखों को दूर करने वाला होता है।" },
+    { ref: "6.6",
+      sa: "बन्धुरात्मात्मनस्तस्य येनात्मैवात्मना जितः ।\nअनात्मनस्तु शत्रुत्वे वर्तेतात्मैव शत्रुवत् ॥",
+      en: "For one who has won over the mind, the mind is a friend. For one who has not, the mind acts like an enemy.",
+      hi: "जिसने मन को जीत लिया, उसका मन उसका मित्र है; जिसने नहीं जीता, उसके लिए वही मन शत्रु की तरह काम करता है।" },
+    { ref: "6.26",
+      sa: "यतो यतो निश्चरति मनश्चञ्चलमस्थिरम् ।\nततस्ततो नियम्यैतदात्मन्येव वशं नयेत् ॥",
+      en: "Wherever the restless, wandering mind goes, gently bring it back and place it under the control of the self.",
+      hi: "जहाँ-जहाँ चंचल और अस्थिर मन भटके, वहाँ-वहाँ से उसे रोककर अपने भीतर ही वश में लाओ।" },
+    { ref: "9.22",
+      sa: "अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते ।\nतेषां नित्याभियुक्तानां योगक्षेमं वहाम्यहम् ॥",
+      en: "To those who think of me with steady devotion, I bring what they lack and protect what they have.",
+      hi: "जो अनन्य भाव से मेरा चिंतन करते हैं, उन नित्य-भक्तों के योग-क्षेम का भार मैं स्वयं उठाता हूँ।" },
+    { ref: "9.31",
+      sa: "क्षिप्रं भवति धर्मात्मा शश्वच्छान्तिं निगच्छति ।\nकौन्तेय प्रतिजानीहि न मे भक्तः प्रणश्यति ॥",
+      en: "Such a person soon becomes righteous and finds lasting peace. Be sure of this: my devotee is never lost.",
+      hi: "वह शीघ्र धर्मात्मा बन जाता है और स्थायी शांति पाता है। निश्चित जानो, मेरा भक्त कभी नष्ट नहीं होता।" },
+    { ref: "18.78",
+      sa: "यत्र योगेश्वरः कृष्णो यत्र पार्थो धनुर्धरः ।\nतत्र श्रीर्विजयो भूतिर्ध्रुवा नीतिर्मतिर्मम ॥",
+      en: "Where Krishna, lord of yoga, and Arjuna the archer are together, there will be prosperity, victory and steady righteousness.",
+      hi: "जहाँ योगेश्वर कृष्ण और धनुर्धर अर्जुन हैं, वहाँ श्री, विजय, ऐश्वर्य और अटल नीति है, ऐसा मेरा मत है।" },
+    { ref: "18.66",
+      sa: "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज ।\nअहं त्वां सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः ॥",
+      en: "Letting go of all other supports, come to me alone for refuge. I will free you from all wrong; do not grieve.",
+      hi: "सब धर्मों को छोड़कर केवल मेरी शरण में आ जाओ। मैं तुम्हें सब पापों से मुक्त कर दूँगा; शोक मत करो।" },
+    { ref: "18.46",
+      sa: "यतः प्रवृत्तिर्भूतानां येन सर्वमिदं ततम् ।\nस्वकर्मणा तमभ्यर्च्य सिद्धिं विन्दति मानवः ॥",
+      en: "By honouring the source of all beings through one's own work, a person reaches perfection.",
+      hi: "जिससे सब प्राणियों की प्रवृत्ति है और जो सबमें व्याप्त है, उसकी अपने कर्म द्वारा पूजा करके मनुष्य सिद्धि पाता है।" },
+    { ref: "2.20",
+      sa: "न जायते म्रियते वा कदाचिन्नायं भूत्वा भविता वा न भूयः ।\nअजो नित्यः शाश्वतोऽयं पुराणो न हन्यते हन्यमाने शरीरे ॥",
+      en: "The self is never born and never dies. It is eternal and ancient, and is not destroyed when the body is.",
+      hi: "आत्मा न कभी जन्मती है, न मरती है। वह अजन्मा, नित्य, शाश्वत और पुरातन है; शरीर के नष्ट होने पर भी नष्ट नहीं होती।" },
+    { ref: "2.15",
+      sa: "यं हि न व्यथयन्त्येते पुरुषं पुरुषर्षभ ।\nसमदुःखसुखं धीरं सोऽमृतत्वाय कल्पते ॥",
+      en: "The steady person who is not troubled by these ups and downs, and stays the same in pain and pleasure, is fit for lasting freedom.",
+      hi: "जिसे ये सुख-दुख विचलित नहीं करते, जो दोनों में समान और धीर रहता है, वही अमरत्व के योग्य होता है।" },
+    { ref: "2.37",
+      sa: "हतो वा प्राप्स्यसि स्वर्गं जित्वा वा भोक्ष्यसे महीम् ।\nतस्मादुत्तिष्ठ कौन्तेय युद्धाय कृतनिश्चयः ॥",
+      en: "Either way you gain: if you fall, heaven; if you win, the earth. So rise up with firm resolve.",
+      hi: "या तो तुम्हें स्वर्ग मिलेगा या विजय के बाद पृथ्वी का सुख; इसलिए दृढ़ निश्चय करके उठ खड़े हो।" },
+    { ref: "3.8",
+      sa: "नियतं कुरु कर्म त्वं कर्म ज्यायो ह्यकर्मणः ।\nशरीरयात्रापि च ते न प्रसिद्ध्येदकर्मणः ॥",
+      en: "Do your assigned work; action is better than inaction. Even the upkeep of the body is not possible without action.",
+      hi: "अपना नियत कर्म करो; कर्म न करने से कर्म करना श्रेष्ठ है। बिना कर्म के तो शरीर-निर्वाह भी नहीं हो सकता।" },
+    { ref: "6.40",
+      sa: "पार्थ नैवेह नामुत्र विनाशस्तस्य विद्यते ।\nन हि कल्याणकृत्कश्चिद्दुर्गतिं तात गच्छति ॥",
+      en: "No one who does good ever comes to a bad end, here or hereafter.",
+      hi: "कल्याण के मार्ग पर चलने वाले का न यहाँ, न परलोक में विनाश होता है; शुभ कर्म करने वाला कभी दुर्गति को प्राप्त नहीं होता।" },
+    { ref: "4.38",
+      sa: "न हि ज्ञानेन सदृशं पवित्रमिह विद्यते ।\nतत्स्वयं योगसंसिद्धः कालेनात्मनि विन्दति ॥",
+      en: "Nothing here purifies like knowledge. In time, one who is steady in practice finds it within oneself.",
+      hi: "इस संसार में ज्ञान के समान पवित्र करने वाला कुछ नहीं है। योग में सिद्ध हुआ व्यक्ति समय आने पर उसे अपने भीतर पा लेता है।" }
+  ];
+  var LBL = { en: "Gita · Verse of the day", hi: "गीता · आज का प्रेरक श्लोक" };
+
+  function pick() {
+    var d = new Date();
+    var day = Math.floor((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(d.getFullYear(), 0, 0)) / 86400000);
+    return V[day % V.length];
+  }
+
+  function draw() {
+    var box = document.getElementById("gita");
+    if (!box) return;
+    var v = pick(), hi = window.LANG === "hi";
+    document.getElementById("gita-ref").textContent = (hi ? LBL.hi : LBL.en) + " " + v.ref;
+    document.getElementById("gita-sa").textContent = v.sa;
+    document.getElementById("gita-mean").textContent = hi ? v.hi : v.en;
+  }
+
+  document.addEventListener("DOMContentLoaded", draw);
+  document.addEventListener("langchange", draw);
+  window.GITA_VERSES = V;
+})();
