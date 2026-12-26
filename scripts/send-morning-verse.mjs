@@ -25,7 +25,7 @@ const sa = v.sa.replace(/\s*\n\s*/g, " ");
 const payload = {
   app_id: process.env.ONESIGNAL_APP_ID || "<ONESIGNAL_APP_ID>",
   included_segments: ["Subscribed Users"],
-  headings: { en: `🌅 Morning verse · Gita ${v.ref}`, hi: `🌅 सुबह का श्लोक · गीता ${v.ref}` },
+  headings: { en: `🌅 Today's verse · Gita ${v.ref}`, hi: `🌅 आज का श्लोक · गीता ${v.ref}` },
   contents: { en: `${sa}\n${v.en}`, hi: `${sa}\n${v.hi}` },
   url: "https://app.devotionalchants.in/"
 };

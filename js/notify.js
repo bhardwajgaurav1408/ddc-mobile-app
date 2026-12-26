@@ -7,35 +7,32 @@
   if (!card || !btn || !msg) return;
 
   var T = {
-    en: { h: "🌅 Morning verse", p: "Get one Gita verse every morning at 8 AM, with its meaning.",
-      on: "Morning verse is on. Thank you!", off: "Turn on morning verse", denied: "Notifications are blocked. Allow them in your phone settings.",
+    en: { h: "🌅 Today's verse", p: "Get today's Gita verse every morning at 8 AM, as a notification.",
+      on: "Notifications are on. Thank you!", off: "Turn on notifications", denied: "Notifications are blocked. Allow them in your phone settings.",
       ios: "On iPhone, first tap Share → Add to Home Screen, open the app from your home screen, then tap this button.",
-      soon: "Morning verse will be available soon.", unsupported: "This browser cannot send notifications. Try Chrome on Android." },
-    hi: { h: "🌅 सुबह का श्लोक", p: "हर सुबह 8 बजे गीता का एक श्लोक, उसके अर्थ के साथ।",
-      on: "सुबह का श्लोक चालू है। धन्यवाद!", off: "सुबह का श्लोक चालू करें", denied: "सूचनाएँ बंद हैं। फ़ोन की सेटिंग में अनुमति दीजिए।",
+      unsupported: "This browser cannot send notifications. Try Chrome on Android." },
+    hi: { h: "🌅 आज का श्लोक", p: "हर सुबह 8 बजे गीता का आज का श्लोक, नोटिफिकेशन में।",
+      on: "नोटिफिकेशन चालू है। धन्यवाद!", off: "नोटिफिकेशन चालू करें", denied: "नोटिफिकेशन बंद हैं। फ़ोन की सेटिंग में अनुमति दीजिए।",
       ios: "iPhone पर: पहले Share → Add to Home Screen दबाइए, फिर होम स्क्रीन से ऐप खोलकर यह बटन दबाइए।",
-      soon: "सुबह का श्लोक जल्द उपलब्ध होगा।", unsupported: "यह ब्राउज़र सूचनाएँ नहीं भेज सकता। Android पर Chrome आज़माइए।" }
+      unsupported: "यह ब्राउज़र नोटिफिकेशन नहीं भेज सकता। Android पर Chrome आज़माइए।" }
   };
   function L() { return window.LANG === "hi" ? "hi" : "en"; }
   var standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-  var state = "soon", os = null;
+  var state = "off", os = null;
 
+  // Hidden until it can work: no card text on the page before the setup is done.
   function paint(note) {
     var s = T[L()];
     card.querySelector("h2").textContent = s.h;
-    card.querySelector("p").textContent = s.p;
+    card.querySelector("#morning-p").textContent = s.p;
     btn.textContent = state === "on" ? s.on : s.off;
-    btn.disabled = state === "on" || state === "soon";
-    msg.textContent = note || (state === "soon" ? s.soon : "");
+    btn.disabled = state === "on";
+    msg.textContent = note || "";
   }
 
-  if (!cfg.ONESIGNAL_APP_ID || !("Notification" in window)) {
-    state = "soon";
-    if (!("Notification" in window)) msg.textContent = T[L()].unsupported;
-    paint(msg.textContent || null);
-  } else {
-    state = "off";
+  if (cfg.ONESIGNAL_APP_ID && "Notification" in window) {
+    card.hidden = false;
     paint();
     window.OneSignalDeferred = window.OneSignalDeferred || [];
     OneSignalDeferred.push(async function (OneSignal) {
