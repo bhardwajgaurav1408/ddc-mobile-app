@@ -1,7 +1,7 @@
 // Sends one Gita verse to every subscribed phone each morning (run by GitHub Actions at 08:00 IST).
 // Usage: node scripts/send-morning-verse.mjs            (sends; needs the two secrets below)
 //        node scripts/send-morning-verse.mjs --dry-run  (prints the message, sends nothing)
-// Needs: ONESIGNAL_APP_ID and ONESIGNAL_REST_KEY (set as GitHub secrets, never in the repo).
+// Needs: ONESIGNAL_REST_KEY (a GitHub secret, never in the repo). The App ID comes from js/config.js.
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
@@ -23,7 +23,7 @@ const v = verses[dayOfYear % verses.length];
 const sa = v.sa.replace(/\s*\n\s*/g, " ");
 
 const payload = {
-  app_id: process.env.ONESIGNAL_APP_ID || "<ONESIGNAL_APP_ID>",
+  app_id: process.env.ONESIGNAL_APP_ID || "<ONESIGNAL_APP_ID from js/config.js>",
   included_segments: ["Subscribed Users"],
   headings: { en: `🌅 Today's verse · Gita ${v.ref}`, hi: `🌅 आज का श्लोक · गीता ${v.ref}` },
   contents: { en: `${sa}\n${v.en}`, hi: `${sa}\n${v.hi}` },
@@ -35,10 +35,12 @@ if (dryRun) {
   process.exit(0);
 }
 
-const appId = process.env.ONESIGNAL_APP_ID;
+// The App ID is public and lives in js/config.js; the env var can override it.
+const configSrc = readFileSync(new URL("../js/config.js", import.meta.url), "utf8");
+const appId = process.env.ONESIGNAL_APP_ID || (configSrc.match(/ONESIGNAL_APP_ID:\s*"([^"]+)"/) || [])[1];
 const restKey = process.env.ONESIGNAL_REST_KEY;
 if (!appId || !restKey) {
-  console.log("Morning verse not sent: ONESIGNAL_APP_ID or ONESIGNAL_REST_KEY is not set yet.");
+  console.log("Morning verse not sent: the OneSignal App ID or ONESIGNAL_REST_KEY is missing.");
   process.exit(0);
 }
 
